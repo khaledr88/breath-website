@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breath. — Precision Grooming</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============ TOASTS ============ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="mainNav">
+  <a href="#/" class="wordmark" onclick="go('site')">Breath<span class="dot">.</span></a>
+  <div class="nav-links">
+    <a href="#about" onclick="scrollToSection('about')">About</a>
+    <a href="#services" onclick="scrollToSection('services')">Services</a>
+    <a href="#gallery" onclick="scrollToSection('gallery')">Gallery</a>
+    <a href="#reviews" onclick="scrollToSection('reviews')">Reviews</a>
+    <a href="javascript:void(0)" onclick="go('cancel')">Cancel Booking</a>
+  </div>
+  <a href="javascript:void(0)" class="nav-cta" onclick="go('booking')">Book Appointment</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="javascript:void(0)" onclick="closeMobile();go('site');setTimeout(()=>scrollToSection('about'),350)">About</a>
+  <a href="javascript:void(0)" onclick="closeMobile();go('site');setTimeout(()=>scrollToSection('services'),350)">Services</a>
+  <a href="javascript:void(0)" onclick="closeMobile();go('site');setTimeout(()=>scrollToSection('gallery'),350)">Gallery</a>
+  <a href="javascript:void(0)" onclick="closeMobile();go('cancel')">Cancel Booking</a>
+  <a href="javascript:void(0)" onclick="closeMobile();go('booking')" style="color:var(--gold-deep)">Book Appointment →</a>
+</div>
+
+<!-- ============ SITE PAGE ============ -->
+<div class="page active" id="page-site">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">Breath. — Est. 2026</div>
+        <h1>More than a haircut.</h1>
+        <p>Precision grooming designed for modern gentlemen. An hour, entirely dedicated to you.</p>
+        <div class="hero-ctas">
+          <a href="javascript:void(0)" class="btn btn-primary" onclick="go('booking')">Book Appointment</a>
+          <a href="javascript:void(0)" class="btn btn-ghost" onclick="scrollToSection('services')">View Services</a>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="about-figure">
+          <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=900&q=80" alt="Barber at work inside Breath. studio">
+          <div class="about-stat">
+            <div><b>4.9</b><span>Average rating</span></div>
+            <div><b>12k+</b><span>Appointments held</span></div>
+            <div><b>2026</b><span>Est. this year</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Our Philosophy</span>
+        <p class="about-quote" style="margin-top:14px;">Breath isn't simply a haircut. <span class="accent">It's an hour dedicated entirely to you.</span></p>
+        <p class="lead">We built Breath. around a single idea: a barbershop should feel like an exhale. No rush, no noise — just precision, warm hospitality, and a room designed to slow you down. Every chair, every tool, every appointment is considered.</p>
+        <a href="javascript:void(0)" class="btn btn-dark-ghost" style="margin-top:var(--space-4);" onclick="go('booking')">Reserve Your Chair</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">The Menu</span>
+          <h2 style="margin-top:10px;">Services</h2>
+        </div>
+        <p>Every service is performed one client at a time, by appointment only — never rushed, never shared.</p>
+      </div>
+      <div class="svc-grid stagger" id="siteServiceGrid"></div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Why Breath.</span><h2 style="margin-top:10px;">Built for the details</h2></div>
+      </div>
+      <div class="why-grid stagger">
+        <div class="why-card reveal"><b>Experienced Barbers</b><span>A decade-plus of craft, trained across three continents.</span></div>
+        <div class="why-card reveal"><b>Luxury Experience</b><span>From the espresso to the hot towel — every touchpoint considered.</span></div>
+        <div class="why-card reveal"><b>Premium Products</b><span>Small-batch grooming goods, chosen for skin and scalp health.</span></div>
+        <div class="why-card reveal"><b>Comfort &amp; Relaxation</b><span>A quiet room, low light, and time that belongs to you alone.</span></div>
+        <div class="why-card reveal"><b>Attention to Detail</b><span>Every line, every fade, checked twice before you see the mirror.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Inside The Studio</span><h2 style="margin-top:10px;">Gallery</h2></div>
+      </div>
+      <div class="masonry reveal">
+        <div class="masonry-item"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80" alt="Precision fade in progress"><div class="masonry-cap">Precision Fade</div></div>
+        <div class="masonry-item"><img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=700&q=80" alt="Studio interior"><div class="masonry-cap">The Studio</div></div>
+        <div class="masonry-item"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=700&q=80" alt="Beard sculpting"><div class="masonry-cap">Beard Sculpt</div></div>
+        <div class="masonry-item"><img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=700&q=80" alt="Grooming tools laid out"><div class="masonry-cap">The Tools</div></div>
+        <div class="masonry-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=80" alt="Hot towel treatment"><div class="masonry-cap">Hot Towel</div></div>
+        <div class="masonry-item"><img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80" alt="Finishing touches"><div class="masonry-cap">Finishing Touch</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testi" id="reviews">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><span class="eyebrow">Client Words</span><h2 style="margin-top:10px;">Testimonials</h2></div>
+      </div>
+      <div class="testi-grid stagger">
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>The most relaxed I've felt in a chair in years. My fade lasted three full weeks — worth every minute.</p>
+          <div class="testi-person"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt=""><div><b>James Cole</b><span>Regular client</span></div></div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>It genuinely feels like a small luxury hotel, not a barbershop. The attention to detail is unreal.</p>
+          <div class="testi-person"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80" alt=""><div><b>Marcus Reid</b><span>First-time client</span></div></div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>Booking online took thirty seconds and the reminder texts meant I never missed a slot. Seamless.</p>
+          <div class="testi-person"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80" alt=""><div><b>Daniel Osei</b><span>Monthly member</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a href="javascript:void(0)" class="wordmark" onclick="go('site')">Breath<span class="dot">.</span></a>
+          <p class="tag">I can finally breathe. Precision grooming for the modern gentleman, since 2026.</p>
+        </div>
+        <div class="footer-col">
+          <b>Quick Links</b>
+          <a href="javascript:void(0)" onclick="scrollToSection('about')">About</a>
+          <a href="javascript:void(0)" onclick="scrollToSection('services')">Services</a>
+          <a href="javascript:void(0)" onclick="go('booking')">Book Now</a>
+          <a href="javascript:void(0)" onclick="go('cancel')">Cancel Booking</a>
+        </div>
+        <div class="footer-col">
+          <b>Contact</b>
+          <span>123 Rue de la Paix</span>
+          <span>Beirut, Lebanon</span>
+          <a href="tel:+9611234567">+961 1 234 567</a>
+        </div>
+        <div class="footer-col">
+          <b>Hours</b>
+          <span>Mon – Sat, 9:00 – 18:00</span>
+          <span>Sunday, Closed</span>
+          <a href="#" onclick="return false">@breath.grooming</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Breath. All rights reserved.</span>
+        <a href="javascript:void(0)" onclick="go('admin')" style="opacity:.6">Admin</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ BOOKING PAGE ============ -->
+<div class="page" id="page-booking">
+  <div class="wrap" style="padding-bottom:var(--space-8);">
+
+    <div class="book-hero">
+      <span class="eyebrow">Reserve Your Chair</span>
+      <h1 style="margin-top:10px;">Book your appointment</h1>
+      <p>Four quick steps. Real-time availability, no phone calls needed.</p>
+    </div>
+
+    <div class="steps-bar">
+      <div class="step-dot active" data-step="1"><i></i></div>
+      <div class="step-dot" data-step="2"><i></i></div>
+      <div class="step-dot" data-step="3"><i></i></div>
+      <div class="step-dot" data-step="4"><i></i></div>
+    </div>
+
+    <!-- STEP 1: SERVICES -->
+    <div class="book-panel active" id="bookStep1">
+      <h3 style="font-size:20px;margin-bottom:var(--space-2);">1. Choose your services</h3>
+      <div class="svc-select-grid" id="bookServiceGrid"></div>
+      <div class="summary-bar" id="summaryBar" style="display:none;">
+        <div class="totals">
+          <div><span>Total Duration</span><b id="sumDuration">0 min</b></div>
+          <div><span>Total Price</span><b id="sumPrice">$0</b></div>
+        </div>
+        <button class="btn btn-gold" id="toStep2" onclick="nextStep(2)" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: DATE + TIME -->
+    <div class="book-panel" id="bookStep2">
+      <h3 style="font-size:20px;margin-bottom:var(--space-2);">2. Pick a date &amp; time</h3>
+      <div class="cal-wrap">
+        <div class="cal-card">
+          <div class="cal-head">
+            <b id="calMonthLabel"></b>
+            <div class="cal-nav" style="display:flex;gap:6px;">
+              <button onclick="calShift(-1)" aria-label="Previous month">‹</button>
+              <button onclick="calShift(1)" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <div class="cal-card">
+          <div class="cal-head"><b>Available Times</b></div>
+          <div class="slots-grid" id="slotsGrid"><div class="slots-empty">Select a date to see open times.</div></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:var(--space-4);">
+        <button class="btn btn-dark-ghost" onclick="prevStep(1)">← Back</button>
+        <button class="btn btn-primary" id="toStep3" onclick="nextStep(3)" disabled>Continue →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: DETAILS -->
+    <div class="book-panel" id="bookStep3">
+      <h3 style="font-size:20px;margin-bottom:var(--space-2);">3. Your details</h3>
+      <div class="form-grid">
+        <div class="field"><label>Full Name</label><input id="fName" placeholder="Jonathan Reyes"><span class="err" id="errName"></span></div>
+        <div class="field"><label>Phone Number</label><input id="fPhone" placeholder="+961 71 234 567"><span class="err" id="errPhone"></span></div>
+        <div class="field full"><label>Notes (optional)</label><textarea id="fNotes" rows="3" placeholder="Anything we should know before your visit?"></textarea></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:var(--space-3);">
+        <button class="btn btn-dark-ghost" onclick="prevStep(2)">← Back</button>
+        <button class="btn btn-primary" onclick="reviewStep()">Review Booking →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: REVIEW + CONFIRM -->
+    <div class="book-panel" id="bookStep4">
+      <h3 style="font-size:20px;margin-bottom:var(--space-2);">4. Confirm your booking</h3>
+      <div class="recap" id="recapBox"></div>
+      <div style="display:flex;justify-content:space-between;">
+        <button class="btn btn-dark-ghost" onclick="prevStep(3)">← Back</button>
+        <button class="btn btn-primary" id="confirmBtn" onclick="submitBooking()">Book Appointment</button>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION -->
+    <div class="confirm-screen" id="confirmScreen" style="display:none;">
+      <div class="confirm-icon">✓</div>
+      <h2>You're booked in.</h2>
+      <p style="color:var(--ink-soft);">A confirmation has been saved — keep your booking code below to manage this appointment.</p>
+      <div class="confirm-card" id="confirmCard"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:var(--space-4);flex-wrap:wrap;">
+        <button class="btn btn-dark-ghost" onclick="resetBooking()">Book Another</button>
+        <button class="btn btn-primary" onclick="go('site')">Return Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CANCEL PAGE ============ -->
+<div class="page" id="page-cancel">
+  <div class="wrap cancel-box" style="padding-bottom:var(--space-8);">
+    <span class="eyebrow">Manage Booking</span>
+    <h1 style="margin-top:10px;font-size:clamp(30px,5vw,44px);">Cancel an appointment</h1>
+    <p style="color:var(--ink-soft);margin-top:8px;margin-bottom:var(--space-4);">Look up your reservation by phone number or booking code.</p>
+
+    <div class="tab-row">
+      <button class="tab-btn active" id="tabPhone" onclick="switchCancelTab('phone')">By Phone</button>
+      <button class="tab-btn" id="tabCode" onclick="switchCancelTab('code')">By Booking Code</button>
+    </div>
+
+    <div class="field" id="cancelPhoneField">
+      <label>Phone Number</label>
+      <input id="cancelPhone" placeholder="+961 71 234 567">
+    </div>
+    <div class="field" id="cancelCodeField" style="display:none;">
+      <label>Booking Code</label>
+      <input id="cancelCode" placeholder="BR-XXXXXX">
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="lookupBooking()">Find Booking</button>
+
+    <div id="cancelResults" style="margin-top:var(--space-4);"></div>
+  </div>
+</div>
+
+<!-- ============ CANCEL CONFIRM MODAL ============ -->
+<div class="modal-overlay" id="cancelModal">
+  <div class="modal">
+    <h3>Cancel this appointment?</h3>
+    <p>This will permanently release your time slot. This action can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-dark-ghost" style="flex:1;" onclick="closeModal('cancelModal')">Keep It</button>
+      <button class="btn" style="flex:1;background:var(--error);color:#fff;" onclick="confirmCancelBooking()">Yes, Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN: LOGIN ============ -->
+<div class="admin-login hidden" id="adminLogin">
+  <div class="login-card">
+    <a href="javascript:void(0)" class="wordmark" onclick="go('site')">Breath<span class="dot">.</span></a>
+    <h2 style="margin-top:var(--space-3);">Admin sign in</h2>
+    <p>Manage reservations, services and schedule.</p>
+    <div class="field"><label>Admin Email</label><input id="adminEmail" placeholder="[email protected]"></div>
+    <div class="field"><label>Password</label><input id="adminPass" type="password" placeholder="••••••••"></div>
+    <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="doAdminLogin()">Sign In</button>
+    <div class="login-hint">Sign in with the admin user you created in Supabase (Authentication → Users).</div>
+  </div>
+</div>
+
+<!-- ============ ADMIN SHELL ============ -->
+<div class="admin-shell" id="adminShell">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <a href="javascript:void(0)" class="wordmark" onclick="go('site')">Breath<span class="dot">.</span></a>
+    <nav class="admin-nav">
+      <button class="active" data-panel="dashboard" onclick="switchAdminPanel('dashboard')"><span class="ic">◆</span> Dashboard</button>
+      <button data-panel="reservations" onclick="switchAdminPanel('reservations')"><span class="ic">▤</span> Reservations</button>
+      <button data-panel="calendar" onclick="switchAdminPanel('calendar')"><span class="ic">▦</span> Calendar</button>
+      <button data-panel="services" onclick="switchAdminPanel('services')"><span class="ic">✂</span> Services</button>
+      <button data-panel="schedule" onclick="switchAdminPanel('schedule')"><span class="ic">◷</span> Schedule</button>
+      <button data-panel="completed" onclick="switchAdminPanel('completed')"><span class="ic">✓</span> Completed</button>
+    </nav>
+    <a class="back-site" href="javascript:void(0)" onclick="go('site')">← Back to site</a>
+    <button class="logout" onclick="adminLogout()">Log out</button>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <button class="admin-mobile-toggle" onclick="document.getElementById('adminSidebar').classList.toggle('open')">☰</button>
+      <div><h1 id="adminPanelTitle">Dashboard</h1><span class="date" id="adminToday"></span></div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="admin-panel active" id="panel-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card"><b id="statToday">0</b><span>Today's Appointments</span></div>
+        <div class="stat-card"><b id="statUpcoming">0</b><span>Upcoming</span></div>
+        <div class="stat-card"><b id="statCompleted">0</b><span>Completed</span></div>
+        <div class="stat-card"><b id="statRevenue">$0</b><span>Revenue</span></div>
+        <div class="stat-card"><b id="statPending">0</b><span>Pending</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:var(--space-3);" id="dashGridWrap">
+        <div class="card">
+          <div class="card-head"><h3>Recent Bookings</h3></div>
+          <table><thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody id="recentBookingsBody"></tbody></table>
+          <div class="empty-state" id="recentEmpty" style="display:none;">No bookings yet — they'll show up here the moment a client books.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>This Month</h3></div>
+          <div class="mini-cal" id="miniCal"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESERVATIONS -->
+    <div class="admin-panel" id="panel-reservations">
+      <div class="card">
+        <div class="table-tools">
+          <input id="resSearch" placeholder="Search client or phone…" oninput="renderReservations()" style="min-width:220px;">
+          <select id="resFilter" onchange="renderReservations()">
+            <option value="all">All statuses</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <select id="resSort" onchange="renderReservations()">
+            <option value="date_desc">Newest first</option>
+            <option value="date_asc">Oldest first</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="price_asc">Price: low to high</option>
+          </select>
+        </div>
+        <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Client</th><th>Phone</th><th>Services</th><th>Price</th><th>Date</th><th>Time</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="resTableBody"></tbody>
+        </table>
+        </div>
+        <div class="empty-state" id="resEmpty" style="display:none;">No reservations match your filters.</div>
+        <div class="pagination" id="resPagination"></div>
+      </div>
+    </div>
+
+    <!-- CALENDAR -->
+    <div class="admin-panel" id="panel-calendar">
+      <div class="card">
+        <div class="card-head">
+          <h3 id="adminCalLabel"></h3>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-dark-ghost" onclick="adminCalShift(-1)">‹ Prev</button>
+            <button class="btn btn-sm btn-dark-ghost" onclick="adminCalShift(1)">Next ›</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;margin-bottom:var(--space-2);font-size:12px;color:var(--ink-soft);flex-wrap:wrap;">
+          <span>● Available</span><span style="color:var(--gold-deep);">● Booked</span><span style="color:var(--success);">● Completed</span><span style="color:var(--error);">● Blocked</span>
+        </div>
+        <div class="cal-grid" id="adminCalGrid" style="gap:6px;"></div>
+      </div>
+      <div class="card" id="adminCalDayDetail" style="display:none;"></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="admin-panel" id="panel-services">
+      <div class="card">
+        <div class="card-head"><h3>Manage Services</h3><button class="btn btn-sm btn-primary" onclick="openServiceEditor()">+ New Service</button></div>
+        <div class="svc-admin-grid" id="svcAdminGrid"></div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="admin-panel" id="panel-schedule">
+      <div class="card">
+        <div class="card-head"><h3>Blocked Hours</h3><button class="btn btn-sm btn-primary" onclick="openBlockEditor()">+ Block Time</button></div>
+        <div class="block-list" id="blockList"></div>
+        <div class="empty-state" id="blockEmpty" style="display:none;">Nothing blocked — every slot is bookable.</div>
+      </div>
+    </div>
+
+    <!-- COMPLETED -->
+    <div class="admin-panel" id="panel-completed">
+      <div class="card">
+        <div class="card-head"><h3>Completed Appointments</h3></div>
+        <table><thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Price</th></tr></thead><tbody id="completedBody"></tbody></table>
+        <div class="empty-state" id="completedEmpty" style="display:none;">Completed visits will appear here.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ SERVICE EDITOR MODAL ============ -->
+<div class="modal-overlay" id="serviceModal">
+  <div class="modal">
+    <h3 id="svcModalTitle">New Service</h3>
+    <input type="hidden" id="svcEditId">
+    <div class="field"><label>Name</label><input id="svcName" placeholder="Hot Towel Shave"></div>
+    <div class="field"><label>Description</label><input id="svcDesc" placeholder="Short description"></div>
+    <div class="form-grid">
+      <div class="field"><label>Price ($)</label><input id="svcPrice" type="number" min="0" placeholder="25"></div>
+      <div class="field"><label>Duration (min)</label><input id="svcDurationInput" type="number" min="10" step="5" placeholder="30"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-dark-ghost" style="flex:1;" onclick="closeModal('serviceModal')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="saveService()">Save Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BLOCK EDITOR MODAL ============ -->
+<div class="modal-overlay" id="blockModal">
+  <div class="modal">
+    <h3>Block time</h3>
+    <div class="field"><label>Reason</label>
+      <select id="blockReason"><option>Lunch Break</option><option>Vacation</option><option>Meeting</option><option>Custom</option></select>
+    </div>
+    <div class="field"><label>Date</label><input id="blockDate" type="date"></div>
+    <div class="field"><label>Block entire day?</label>
+      <select id="blockAllDay" onchange="toggleBlockHourField()"><option value="yes">Yes, all day</option><option value="no">No, specific hour</option></select>
+    </div>
+    <div class="field" id="blockHourField" style="display:none;"><label>Hour</label>
+      <select id="blockHour"></select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-dark-ghost" style="flex:1;" onclick="closeModal('blockModal')">Cancel</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="saveBlock()">Block</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ VIEW RESERVATION MODAL ============ -->
+<div class="modal-overlay" id="viewResModal">
+  <div class="modal" id="viewResContent"></div>
+</div>
+
+<!-- ============ DELETE RESERVATION CONFIRM ============ -->
+<div class="modal-overlay" id="deleteResModal">
+  <div class="modal">
+    <h3>Delete this reservation?</h3>
+    <p>This will permanently remove it from your records. This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-dark-ghost" style="flex:1;" onclick="closeModal('deleteResModal')">Keep It</button>
+      <button class="btn" style="flex:1;background:var(--error);color:#fff;" onclick="confirmDeleteRes()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
